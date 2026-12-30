@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: playground
+  name: playground
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: playground
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: playground
+    spec:
+      containers:
+      - image: wil42/playground:v1
+        name: playground
+        ports:
+        - containerPort: 8888
+        resources: {}
+status: {}
